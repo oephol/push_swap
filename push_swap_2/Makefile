@@ -1,6 +1,6 @@
 NAME = push_swap
 CC = cc
-CFLAGS = -g #-Wall -Wextra -Werror
+CFLAGS = -g -Wall -Wextra -Werror
 
 INPUT =	src/input/input_utils.c \
 		src/input/parse_input.c

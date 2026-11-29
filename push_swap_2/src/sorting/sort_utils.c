@@ -5,8 +5,8 @@ int ft_is_sorted(t_stack *stack)
     t_node *node;
 	int		i;
 
-    if (!stack || stack->size < 2)
-        return (1);
+	if (!stack || stack->size < 2)
+		return (1);
 	i = 1;
     node = stack->head;
     while (i++ < stack->size)

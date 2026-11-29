@@ -16,13 +16,14 @@ void	ft_bzero(void *mem, int size)
 
 double	ft_disorder(t_stack *a, t_node *temp1, t_node *temp2)
 {
-	int disorder;
+	int mistakes;
 	int pairs;
 	int	i;
 	int	j;
 
 	temp1 = a->head;
-	disorder = 0;
+	mistakes = 0;
+	pairs = 0;
 	i = 0;
 	while (i++ < a->size)
 	{
@@ -32,13 +33,17 @@ double	ft_disorder(t_stack *a, t_node *temp1, t_node *temp2)
 		{
 			pairs++;
 			if (temp1->value > temp2->value)
-				disorder++;
+				mistakes++;
 			temp2 = temp2->next;
 		}
 		temp1 = temp1->next;
 	}
-	return ((double)disorder / pairs);
+	return ((double)mistakes / pairs);
 }
+
+
+//    3 5 1 4 2 0
+
 
 int	ft_set_strategy(t_flags *flags)
 {
