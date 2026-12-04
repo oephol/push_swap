@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:27:42 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/03 16:59:07 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/04 09:31:25 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define PUSH_SWAP_H
 
 # include <stdlib.h>
-# include <limits.h>
 # include <unistd.h>
 
 // macros
@@ -30,8 +29,10 @@
 # define RRB 9
 # define RRR 10
 
+# define INT_MAX 2147483647
+# define INT_MIN -2147483648
+# define LONG_MAX 9223372036854775807
 // modes
-# define ERROR -1
 
 # define SIMPLE 1
 # define MEDIUM 2
@@ -39,6 +40,7 @@
 # define ADAPTIVE 4
 
 # define MALLOC_ERROR -1
+# define ERROR -1
 # define SUCCESS 1
 
 // @brief structs
@@ -106,13 +108,14 @@ int			ft_append_ops(t_op_track *ops, int op);
 void		ft_clear_ops(t_op_track *ops);
 
 // output
-void		ft_print_ops(t_op_track *ops);
-void		ft_print_bench(t_op_track *ops, int strategy, float disorder);
+void		ft_print_ops(t_pack *pack);
+void		ft_print_bench(t_pack *pack, int strategy, float disorder);
 
 //outpu utils
 int			ft_count_ops(t_op_track *ops, int *ops_count);
-void		ft_print_int(int x);
-void		ft_print_disorder(float x);
+void		ft_print_int(t_pack *pack, int x);
+void		ft_print_disorder(t_pack *pack, float x);
+void		ft_write(t_pack *pack, int fd, char *s);
 
 // utils functions
 void		ft_free_all(t_pack *pack);

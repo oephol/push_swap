@@ -4,34 +4,34 @@ CC = cc
 CFLAGS = -g -Wall -Wextra -Werror
 #remove -g
 ##############################################################################
-INPUT =	src/input/parse_input.c \
-		src/input/input_utils.c
+SRC_BONUS = checker_bonus.c \
+		checker_input_bonus.c \
+		checker_ops_bonus.c \
+		checker_stack_2_bonus.c \
+		checker_stack_bonus.c \
+		checker_utils_bonus.c
 
-OPERATIONS = src/operations/operations.c \
-			src/operations/reverse_rotation_op.c \
-			src/operations/rotation_op.c
+INPUT = input_parse.c \
+		input_utils.c
 
-OUTPUT = src/output/print_bench.c \
-		src/output/print_ops.c \
-		src/output/print_utils.c \
+OPERATIONS =  operations.c \
+			op_reverse_rotation.c \
+			op_rotation.c
 
-SORT = 	src/sort/medium_sort.c \
-		src/sort/simple_sort.c \
-		src/sort/complex_sort.c	\
-		src/sort/sort_utils.c
+OUTPUT = print_bench.c \
+		print_ops.c \
+		print_utils.c
 
-UTILS = src/utils/op_track_utils.c \
-		src/utils/stack_utils.c \
-		src/utils/stack_utils_2.c \
-		src/utils/stack_utils_2.c \
-		src/utils/utils.c
-	
-SRC_BONUS = bonus/checker_bonus.c \
-		bonus/operations_bonus.c \
-		bonus/input_bonus.c \
-		bonus/stack_bonus.c \
-		bonus/stack_2_bonus.c \
-		bonus/utils_bonus.c
+SORT =  sort_complex.c \
+		sort_medium.c \
+		sort_simple.c \
+		sort_utils.c
+
+UTILS = utils_general.c \
+		utils_op_track.c \
+		utils_stack_2.c \
+		utils_stack.c
+
 
 SRC = push_swap.c $(INPUT) $(OPERATIONS) $(OUTPUT) $(UTILS) $(SORT)
 
@@ -49,7 +49,10 @@ $(NAME): $(OBJ)
 $(BONUS): $(OBJ_BONUS)
 	$(CC) $(CFLAGS) $^ -o $(BONUS)
 
-%.o: %.c push_swap.h bonus/checker_bonus.h
+%.o: %.c push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+%_bonus.o: %_bonus.c checker_bonus.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

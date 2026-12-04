@@ -6,11 +6,11 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:02:18 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/03 17:02:19 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/04 09:51:08 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./../../push_swap.h"
+#include "push_swap.h"
 
 void	ft_op_sa(t_pack *pack)
 {

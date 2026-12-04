@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_bonus.c                                      :+:      :+:    :+:   */
+/*   checker_stack_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:22:18 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/03 18:03:30 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/04 10:38:14 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	ft_push_bottom(t_node **head, t_node *node)
 	t_node	*temp;
 
 	if (!node || !head)
-		return (MALLOC_ERROR);
+		return (ERROR);
 	if (!*head)
 	{
 		*head = node;
@@ -58,7 +58,7 @@ void	ft_clear_stack(t_node **head)
 {
 	t_node	*node;
 
-	if (head)
+	if (!head)
 		return ;
 	while (*head)
 	{

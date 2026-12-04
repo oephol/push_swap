@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:33:04 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/03 16:59:58 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/04 08:19:41 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,9 @@ int	main(int ac, char *av[])
 	ft_set_indexes(&(pack.a));
 	disorder = ft_get_disorder(&pack.a);
 	ft_execute_strategy(mode, &pack, disorder);
-	ft_print_ops(&pack.ops);
+	ft_print_ops(&pack);
 	if (mode.bench)
-		ft_print_bench(&pack.ops, mode.strategy, disorder);
+		ft_print_bench(&pack, mode.strategy, disorder);
 	ft_free_all(&pack);
 	return (0);
 }

@@ -6,11 +6,11 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:55:39 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/03 17:01:53 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/04 09:51:08 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./../../push_swap.h"
+#include "push_swap.h"
 
 int	ft_strcmp(char *str1, char *str2)
 {
