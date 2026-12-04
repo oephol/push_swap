@@ -23,6 +23,7 @@ OUTPUT = print_bench.c \
 		print_utils.c
 
 SORT =  sort_complex.c \
+		sort_complex_2.c \
 		sort_medium.c \
 		sort_simple.c \
 		sort_utils.c
