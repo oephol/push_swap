@@ -1,0 +1,65 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   print_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 17:03:49 by oezzahi           #+#    #+#             */
+/*   Updated: 2026/12/03 17:03:50 by oezzahi          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "./../../push_swap.h"
+
+int	ft_count_ops(t_op_track *ops, int *ops_count)
+{
+	t_op_node	*node;
+	int			i;
+
+	i = 0;
+	while (i < 11)
+		ops_count[i++] = 0;
+	node = ops->head;
+	i = 0;
+	while (node)
+	{
+		i++;
+		ops_count[node->op]++;
+		node = node->next;
+	}
+	return (i);
+}
+
+void	ft_print_int(int x)
+{
+	char	c;
+
+	if (x < 10)
+	{
+		c = x % 10 + '0';
+		write(2, &c, 1);
+	}
+	else
+	{
+		ft_print_int(x / 10);
+		c = x % 10 + '0';
+		write(2, &c, 1);
+	}
+}
+
+void	ft_print_disorder(float x)
+{
+	int	n;
+
+	n = (int)x;
+	if (n < 10)
+		write(2, "0", 1);
+	ft_print_int(n);
+	write(2, ".", 1);
+	n = (x - n) * 100;
+	if (n)
+		ft_print_int(n);
+	else
+		write(2, "00", 2);
+}
