@@ -28,7 +28,7 @@ void	ft_quick_sort_b(t_pack *pack, int size)
 	if (size < 3)
 	{
 		if (size == 2 && pack->b.head->index < pack->b.head->next->index)
-			ft_op_rb(pack);
+			ft_op_sb(pack);
 		return ;
 	}
 	pivot = size / 2;
@@ -55,7 +55,7 @@ void	ft_quick_sort_a(t_pack *pack, int size)
 	if (size < 3)
 	{
 		if (size == 2 && pack->a.head->index > pack->a.head->next->index)
-			ft_op_ra(pack);
+			ft_op_sa(pack);
 		return ;
 	}
 	pivot = size + size / 2;
@@ -94,6 +94,6 @@ void	ft_quick_sort(t_pack *pack)
 	ft_quick_sort_b(pack, size / 2);
 	ft_quick_sort_a(pack, size - (size / 2));
 	i = 0;
-	while (i++ < size)
+	while (i++ < size / 2)
 		ft_op_pa(pack);
 }

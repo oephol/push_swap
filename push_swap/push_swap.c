@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:33:04 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/05 00:01:21 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/05 10:03:08 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static void	ft_execute_strategy(t_mode mode, t_pack *pack, float disorder)
 			ft_radix_sort(pack);
 	}
 }
-
+void	ft_print_arr(t_node *node);
 int	main(int ac, char *av[])
 {
 	t_pack	pack;
@@ -47,11 +47,23 @@ int	main(int ac, char *av[])
 		return (0);
 	ft_parse_args(&(pack.a), &mode, av, ac);
 	ft_set_indexes(&(pack.a));
+	ft_print_arr(pack.a.head);
 	disorder = ft_get_disorder(&pack.a);
 	ft_execute_strategy(mode, &pack, disorder);
 	ft_print_ops(&pack);
+	ft_print_arr(pack.a.head);
 	if (mode.bench)
 		ft_print_bench(&pack, mode.strategy, disorder);
 	ft_free_all(&pack);
 	return (0);
+}
+
+#include <stdio.h>
+void	ft_print_arr(t_node *node)
+{
+	while (node)
+	{
+		printf("val: %d, ind: %d\n", node->val, node->index);
+		node = node->next;
+	}
 }
