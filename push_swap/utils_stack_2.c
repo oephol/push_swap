@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:33:01 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/04 09:51:08 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/06 11:05:49 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,16 @@
 void	ft_swap(t_stack *stack)
 {
 	int	val;
+	int	index;
 
 	if (stack->size < 2)
 		return ;
 	val = stack->head->val;
+	index = stack->head->index;
 	stack->head->val = stack->head->next->val;
+	stack->head->index = stack->head->next->index;
 	stack->head->next->val = val;
+	stack->head->next->index = index;
 }
 
 void	ft_rotate(t_stack *stack)

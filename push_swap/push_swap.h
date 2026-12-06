@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:27:42 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/05 00:03:13 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/06 13:31:19 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,7 +150,7 @@ int			ft_is_sorted(t_stack *a);
 
 // temp
 void	ft_quick_sort(t_pack *pack);
-void	ft_quick_sort_a(t_pack *pack, int size);
-void	ft_quick_sort_b(t_pack *pack, int size);
+void	ft_quick_sort_a(t_pack *pack, int min, int size);
+void	ft_quick_sort_b(t_pack *pack, int min, int size);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:33:04 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/05 00:01:21 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/06 13:35:49 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@ static void	ft_execute_strategy(t_mode mode, t_pack *pack, float disorder)
 {
 	if (ft_is_sorted(&pack->a))
 		return ;
-	if (pack->a.size <= 3)
-		ft_sort_three(pack);
 	else if (mode.strategy == SIMPLE)
 		ft_insertion_sort(pack);
 	else if (mode.strategy == MEDIUM)
@@ -31,7 +29,7 @@ static void	ft_execute_strategy(t_mode mode, t_pack *pack, float disorder)
 		else if (disorder >= 0.2 && disorder < 0.5)
 			ft_chunk_sort(pack);
 		else
-			ft_radix_sort(pack);
+			ft_quick_sort(pack);
 	}
 }
 

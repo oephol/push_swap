@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:10:53 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/04 09:51:08 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/05 12:09:30 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,8 @@ void	ft_radix_sort(t_pack *pack)
 	i = 0;
 	while (i < n)
 	{
+		if (ft_is_sorted(&pack->a))
+			return ;
 		j = pack->a.size;
 		while (j > 0)
 		{

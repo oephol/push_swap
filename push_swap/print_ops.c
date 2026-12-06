@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:03:46 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/04 10:40:45 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/06 13:38:12 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,55 @@ static void	ft_print_one_op(t_pack *pack, int op)
 	ft_write(pack, 1, "\n");
 }
 
+void    ft_del(t_op_node **head, t_op_node *node)
+{
+    t_op_node   *prev;
+    t_op_node   *next;
+
+    if (!head || !*head || !node || !node->next)
+        return ;
+    next = node->next->next;
+    if (node == *head)
+        *head = next;
+    else
+    {
+        prev = *head;
+        while (prev && prev->next != node)
+            prev = prev->next;
+        if (!prev)
+            return ;
+        prev->next = next;
+    }
+    free(node->next);
+    free(node);
+}
+
+void    ft_cancel(t_op_node **ops)
+{
+	t_op_node   *node;
+
+	if (!ops || !*ops)
+		return ;
+	node = *ops;
+	while (node && node->next)
+	{
+		if ((node->op == PB && node->next->op == PA)
+			|| (node->op == PA && node->next->op == PB))
+		{
+			ft_del(ops, node);
+			node = *ops;
+		}
+		else
+			node = node->next;
+	}
+}
+
 void	ft_print_ops(t_pack *pack)
 {
 	t_op_node	*node;
 
 	node = pack->ops.head;
+	ft_cancel(&pack->ops.head);
 	while (node)
 	{
 		ft_print_one_op(pack, node->op);

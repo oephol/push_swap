@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:34:59 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/04 09:51:08 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/05 11:10:53 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	ft_parse_args(t_stack *a, t_mode *mode, char *av[], int ac)
 	int		i;
 
 	i = 1;
-	while (i < 3)
+	while (i < ac)
 	{
 		if (av[i][0] == '-' && av[i][1] == '-')
 		{
