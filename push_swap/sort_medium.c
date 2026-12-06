@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:11:47 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/05 12:05:31 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/06 14:53:54 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,17 @@ int	ft_get_sqrt(int n)
 void	ft_devide_chunks(t_pack *pack, int n)
 {
 	int	i;
+	int	pushed;
 
+	pushed = n;
 	i = pack->a.size;
-	while (i)
+	while (i && pushed)
 	{
 		if (pack->a.head->index < n)
+		{
 			ft_op_pb(pack);
+			pushed--;
+		}
 		else
 			ft_op_ra(pack);
 		i--;

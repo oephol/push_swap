@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:03:46 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/06 13:38:12 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/06 14:46:19 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static void	ft_print_one_op(t_pack *pack, int op)
 	ft_write(pack, 1, "\n");
 }
 
-void    ft_del(t_op_node **head, t_op_node *node)
+static void    ft_del(t_op_node **head, t_op_node *node)
 {
     t_op_node   *prev;
     t_op_node   *next;
@@ -44,7 +44,7 @@ void    ft_del(t_op_node **head, t_op_node *node)
     free(node);
 }
 
-void    ft_cancel(t_op_node **ops)
+static void    ft_cancel(t_op_node **ops)
 {
 	t_op_node   *node;
 
