@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:27:42 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/06 13:31:19 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:50:48 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,7 +121,6 @@ void		ft_write(t_pack *pack, int fd, char *s);
 void		ft_free_all(t_pack *pack);
 void		ft_exit_error(t_pack *pack);
 float		ft_get_disorder(t_stack *stack);
-void		ft_sort_three(t_pack *pack);
 
 //stack
 t_node		*ft_pop(t_stack *a);
@@ -147,10 +146,11 @@ void		ft_radix_sort(t_pack *pack);
 // sorting_utils
 void		ft_set_indexes(t_stack *stack);
 int			ft_is_sorted(t_stack *a);
+void		ft_sort_top_three(t_pack *pack, int size);
 
 // temp
-void	ft_quick_sort(t_pack *pack);
-void	ft_quick_sort_a(t_pack *pack, int min, int size);
-void	ft_quick_sort_b(t_pack *pack, int min, int size);
+void		ft_quick_sort(t_pack *pack);
+void		ft_quick_sort_a(t_pack *pack, int min, int size);
+void		ft_quick_sort_b(t_pack *pack, int min, int size);
 
 #endif

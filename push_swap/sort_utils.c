@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:11:51 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/07 15:54:14 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:49:22 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,4 +50,21 @@ int	ft_is_sorted(t_stack *a)
 	return (1);
 }
 
-
+void	ft_sort_top_three(t_pack *pack, int size)
+{
+	if (size == 1)
+		return ;
+	if (pack->a.head->index > pack->a.head->next->index && size == 2)
+	{
+		ft_op_sa(pack);
+		return ;
+	}
+	if (pack->a.head->index > pack->a.head->next->index)
+		ft_op_sa(pack);
+	ft_op_ra(pack);
+	if (pack->a.head->index > pack->a.head->next->index)
+		ft_op_sa(pack);
+	ft_op_rra(pack);
+	if (pack->a.head->index > pack->a.head->next->index)
+		ft_op_sa(pack);
+}

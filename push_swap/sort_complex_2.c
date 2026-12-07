@@ -1,55 +1,33 @@
 #include "push_swap.h"
-// #include <stdio.h>
-// void ft_print(t_stack *a)
-// {
-// 	t_node *node = a->head;
-// 	while (node)
-// 	{
-// 		printf("[%d] ", node->val);
-// 		node = node->next;
-// 	}
-// 	printf("\n");
-// }
-void	ft_sort_three(t_pack *pack)
-{
-	int	a;
-	int	b;
-	int	c;
 
-	a = pack->a.head->val;
-	b = pack->a.head->next->val;
-	c = pack->a.head->next->next->val;
-	if (a > b && b < c && a > c)
-		ft_op_ra(pack);
-	if (a > b && b > c)
-	{
-		ft_op_sa(pack);
-		ft_op_rra(pack);
-	}
-	if (b > c && c > a)
-	{
-		ft_op_rra(pack);
-		ft_op_sa(pack);
-	}
-	if (a < b && a > c)
-		ft_op_rra(pack);
-	if (a > b && a < c)
-		ft_op_sa(pack);
-}
-
-void	ft_quick_sort_b(t_pack *pack, int min, int size)
+static int	ft_partition_a(t_pack *pack, int pivot, int size)
 {
-	int	pivot;
 	int	pushed;
 	int	i;
 
-	if (size < 3)
+	i = 0;
+	pushed = 0;
+	while (i++ < size)
 	{
-		if (size == 2 && pack->b.head->index < pack->b.head->next->index)
-			ft_op_sb(pack);
-		return ;
+		if (pack->a.head->index < pivot)
+		{
+			ft_op_pb(pack);
+			pushed++;
+		}
+		else
+			ft_op_ra(pack);	
 	}
-	pivot = min + size / 2;
+	i = 0;
+	while (i++ < size - pushed)
+		ft_op_rra(pack);
+	return (pushed);
+}
+
+static int	ft_partition_b(t_pack *pack, int pivot, int size)
+{
+	int	pushed;
+	int	i;
+
 	i = 0;
 	pushed = 0;
 	while (i++ < size)
@@ -65,6 +43,22 @@ void	ft_quick_sort_b(t_pack *pack, int min, int size)
 	i = 0;
 	while (i++ < size - pushed)
 		ft_op_rrb(pack);
+	return (pushed);
+}
+
+void	ft_quick_sort_b(t_pack *pack, int min, int size)
+{
+	int	pivot;
+	int	pushed;
+
+	if (size < 3)
+	{
+		if (size == 2 && pack->b.head->index < pack->b.head->next->index)
+			ft_op_sb(pack);
+		return ;
+	}
+	pivot = min + size / 2;
+	pushed = ft_partition_b(pack, pivot, size);
 	ft_quick_sort_a(pack, pivot, pushed);
 	ft_quick_sort_b(pack, min, size - pushed);
 	while (pushed--)
@@ -75,29 +69,14 @@ void	ft_quick_sort_a(t_pack *pack, int min, int size)
 {
 	int	pivot;
 	int	pushed;
-	int	i;
 
 	if (size <= 3)
 	{
-		ft_sort_three(pack);
+		ft_sort_top_three(pack, size);
 		return ;
 	}
 	pivot = min + size / 2;
-	i = 0;
-	pushed = 0;
-	while (i++ < size)
-	{
-		if (pack->a.head->index < pivot)
-		{
-			ft_op_pb(pack);
-			pushed++;
-		}
-		else
-			ft_op_ra(pack);
-	}
-	i = 0;
-	while (i++ < size - pushed)
-		ft_op_rra(pack);
+	pushed = ft_partition_a(pack, pivot, size);
 	ft_quick_sort_a(pack, pivot, size - pushed);
 	ft_quick_sort_b(pack, min ,pushed);
 	while (pushed--)
@@ -106,8 +85,6 @@ void	ft_quick_sort_a(t_pack *pack, int min, int size)
 
 void	ft_quick_sort(t_pack *pack)
 {
-	//ft_print(&pack->a);
 	ft_quick_sort_a(pack, 0, pack->a.size);
-	// ft_print(&pack->a);
 }
 

@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:33:19 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/04 09:51:08 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:31:11 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ float	ft_get_disorder(t_stack *stack)
 		}
 		temp1 = temp1->next;
 	}
+	if (!pairs)
+		return (0);
 	return ((float)mistakes / pairs);
 }
 
