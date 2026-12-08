@@ -6,7 +6,7 @@
 /*   By: oezzahi <oezzahi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:11:44 by oezzahi           #+#    #+#             */
-/*   Updated: 2026/12/04 09:51:08 by oezzahi          ###   ########.fr       */
+/*   Updated: 2026/12/08 08:03:55 by oezzahi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,18 +51,17 @@ void	ft_insertion_sort(t_pack *pack)
 	size = pack->a.size;
 	while (pack->a.size > 2)
 	{
-		if (pack->a.head->index == 0 || pack->a.head->index == size - 1)
+		if (pack->a.head->index == size - 2 || pack->a.head->index == size - 1)
 			ft_op_ra(pack);
 		else
 			ft_op_pb(pack);
 	}
-	if (pack->a.head->index == 0)
+	if (pack->a.head->index > pack->a.head->next->index)
 		ft_op_ra(pack);
-	size -= 2;
+	size = size - 3;
 	while (pack->b.size)
 	{
 		ft_max_to_top(pack, size--);
 		ft_op_pa(pack);
 	}
-	ft_op_rra(pack);
 }
